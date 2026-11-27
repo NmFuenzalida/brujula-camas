@@ -1,0 +1,200 @@
+/* Plano 3D isométrico — CSS 3D puro (proyección ortográfica, sin WebGL) */
+
+/* --rz registrado para que la rotación de cámara se anime y los billboards la sigan frame a frame */
+@property --rz {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: -45deg;
+}
+
+.viewport {
+  --rx: 58deg;
+  position: relative;
+  height: clamp(380px, 51vh, 610px);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--outline);
+  border-radius: 14px;
+  background-color: var(--surface-container-low);
+  background-image: radial-gradient(var(--gray-300) 1px, transparent 1px);
+  background-size: 19px 19px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.viewport:active { cursor: grabbing; }
+.stage { position: absolute; inset: 0; touch-action: none; }
+.controls {
+  position: absolute; top: 10px; right: 10px; display: flex;
+  background: white; border: 1px solid var(--outline); border-radius: 8px;
+  padding: 3px; box-shadow: 0 2px 7px #142b3812;
+}
+.controls button { display: grid; place-items: center; border: 0; border-radius: 5px; background: white; color: #314e61; height: 29px; width: 30px; }
+.controls button:hover { background: #edf3f6; }
+.controls button:disabled { opacity: .35; }
+@media (max-width: 620px) { .viewport { height: 330px; } }
+
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+}
+.smooth { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  transform: rotateX(var(--rx)) rotateZ(var(--rz));
+  transition: --rz 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.box, .room, .bed, .flat {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.face {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ── Piso ─────────────────────────────────────────────── */
+.roomFloor {
+  position: absolute;
+  inset: 0;
+  background-color: var(--surface-comp);
+  background-image:
+    linear-gradient(var(--gray-100) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gray-100) 1px, transparent 1px);
+  background-size: 29px 29px;
+}
+.roomName {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray-300);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.lane {
+  position: absolute;
+  height: 0;
+  border-top: 3px dashed var(--amber-200);
+}
+
+/* ── Cama ─────────────────────────────────────────────── */
+.bed { cursor: pointer; }
+.bay {
+  position: absolute;
+  inset: -8px;
+  border: 2px dashed var(--c-bd);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+  transition: background 0.2s, border-color 0.2s;
+}
+.bed:hover .bay { background: color-mix(in srgb, var(--c) 16%, transparent); border-style: solid; }
+.baySel {
+  border: 2.5px solid var(--c);
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  animation: bay-pulse 1.6s ease-in-out infinite;
+}
+@keyframes bay-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 40%, transparent); }
+  50%      { box-shadow: 0 0 0 10px color-mix(in srgb, var(--c) 0%, transparent); }
+}
+.hatch {
+  background: repeating-linear-gradient(45deg, var(--fuera-bg) 0 5px, var(--fuera-bd) 5px 7px) !important;
+}
+.shimmer {
+  background: linear-gradient(110deg, var(--aseo-bg) 35%, var(--surface-comp) 50%, var(--aseo-bg) 65%) !important;
+  background-size: 250% 100% !important;
+  animation: shimmer 1.8s linear infinite;
+}
+@keyframes shimmer { to { background-position: -150% 0; } }
+
+/* ── Billboards (etiquetas siempre de frente a la cámara) ─ */
+.bb {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.bbInner {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.head {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--orange-50), var(--orange-200));
+  box-shadow: 0 1px 2px rgba(0, 16, 38, 0.25);
+}
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px 2px 5px;
+  border-radius: 999px;
+  background: var(--surface-comp);
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.pin {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 6px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--surface-comp);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 45%, transparent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+  animation: pin-bob 2.4s ease-in-out infinite;
+}
+.stem {
+  width: 2px;
+  height: 18px;
+  background: linear-gradient(var(--c), transparent);
+}
+@keyframes pin-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--surface-comp);
+  box-shadow: var(--shadow-3);
+  white-space: nowrap;
+}
+.labelChip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--c-bg);
+  color: var(--c);
+}

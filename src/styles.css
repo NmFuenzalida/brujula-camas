@@ -1,0 +1,126 @@
+:root {
+  --font-display: "Plus Jakarta Sans Variable", "Segoe UI", sans-serif;
+  --primary: #071c31; --accent: #3878bc; --outline: #d7e1e9; --surface-comp: #fff;
+  --surface-container-low: #edf3f5; --gray-100: #e9eff1; --gray-200: #cdd8e1; --gray-300: #bdcdd6;
+  --gray-50: #f8fbfc; --amber-200: #deb974; --orange-50: #ffecd9; --orange-200: #ddae81;
+  --aseo-bg: #d8f0f6; --fuera-bg: #ffe8ed; --fuera-bd: #dda5ac;
+  --shadow-1: 0 2px 6px #0a23322b; --shadow-3: 0 6px 18px #0a233233;
+  font-family: var(--font-display); font-synthesis: none; color: var(--primary);
+  background: #f4f7f9; -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body, p, h1, h2, h3, ol { margin: 0; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button, a, select, [role="button"] { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #347cc6; outline-offset: 3px; }
+.ancho { width: min(1440px, calc(100% - 6.6vw)); margin-inline: auto; }
+.cabecera { background: #071b30; color: #fff; border-bottom: 3px solid #305978; }
+.barra, nav, .marca, .demo, .selector, .ruta, .segmento, .chip, .leyenda span, .etiqueta, .icono,
+.enlace, .primario, .secundario, footer span, footer button, .sala h3, .sala button { display: flex; align-items: center; }
+.barra { min-height: 66px; gap: clamp(20px, 5vw, 80px); }
+.marca { color: #fff; font-size: 24px; font-weight: 750; text-decoration: none; letter-spacing: -.06em; gap: 8px; }
+.marca img { width: 37px; height: 37px; }
+nav { align-self: stretch; gap: 10px; }
+nav button { border: 0; background: transparent; padding: 0 12px; display: flex; align-items: center; gap: 8px; position: relative; color: #bdccd9; font-weight: 600; font-size: 13px; }
+nav button { align-self: stretch; }
+nav button svg { width: 16px; }
+nav button[aria-current] { color: white; }
+nav button[aria-current]::after { content: ""; position: absolute; bottom: 0; height: 3px; background: #88c7e2; inset-inline: 10px; }
+nav button:hover { color: white; background: #102a42; }
+.demo { margin-left: auto; white-space: nowrap; color: #d0e4ed; background: #173247; border: 1px solid #385467; border-radius: 20px; padding: 6px 11px; gap: 6px; font-size: 11px; font-weight: 650; }
+.titulo { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 32px 0 21px; }
+.ruta, .etiqueta { color: #4b6577; font-size: 10px; font-weight: 750; line-height: 1.5; letter-spacing: .13em; text-transform: uppercase; gap: 7px; }
+.trazo { width: 16px; height: 2px; background: #527e9e; }
+h1 { font-size: clamp(31px, 3.3vw, 46px); line-height: 1.19; font-weight: 760; letter-spacing: -.05em; margin: 5px 0 6px; }
+.bajada, .muted { font-size: 13px; color: #516676; line-height: 1.6; }
+.selector { position: relative; background: white; border: 1px solid var(--outline); padding: 0 12px; gap: 8px; border-radius: 8px; color: #35556b; }
+.selector select { appearance: none; cursor: pointer; background: transparent; border: 0; padding: 10px 22px 10px 3px; font-size: 13px; font-weight: 700; }
+.selector svg:last-child { position: absolute; right: 12px; pointer-events: none; }
+.indicadores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 17px; }
+.indicador, .tarjeta { background: #fff; border: 1px solid var(--outline); box-shadow: 0 2px 4px #10243405; border-radius: 13px; }
+.indicador { display: flex; align-items: center; gap: 14px; padding: 15px 18px; }
+.indicador-icono { color: var(--tinta); background: var(--fondo); border-radius: 11px; width: 42px; height: 42px; display: grid; place-items: center; flex: none; }
+.indicador h2 { color: #506476; font-size: 11px; font-weight: 700; }
+.indicador strong { display: block; font-size: 27px; font-weight: 760; line-height: 1.2; letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+.indicador small { font-size: 10px; color: #546779; }
+.columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(255px, 25%); gap: 16px; align-items: start; }
+.tarjeta { padding: 20px; min-width: 0; }
+.mapa { padding: 16px; }
+.mapa-titulo, .panel-top, .unidad-linea, footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mapa-titulo { margin: 0 3px 13px; }
+.tarjeta h2 { font-size: 21px; letter-spacing: -.05em; margin: 4px 0 3px; line-height: 1.28; }
+.panel { scroll-margin: 12px; }
+.panel > .etiqueta { min-height: 20px; }
+.segmento { align-self: center; padding: 3px; border: 1px solid #dbe4ea; border-radius: 8px; background: #f3f6f8; }
+.segmento button { display: flex; align-items: center; gap: 6px; border: none; padding: 6px 10px; font-weight: 650; font-size: 11px; background: none; color: #536677; border-radius: 5px; }
+.segmento button[aria-pressed="true"] { background: white; color: #132a40; box-shadow: 0 1px 4px #0f243523; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 7px 14px; margin: 14px 2px 1px; }
+.leyenda span { font-size: 10px; color: #526674; gap: 5px; font-weight: 550; }
+.leyenda i, .punto, .senal { flex: none; display: inline-block; width: 7px; height: 7px; border-radius: 3px; background: var(--tinta); }
+.directorio { margin-top: 17px; }
+.sala { border-top: 1px solid #e6edf1; padding: 12px 0; }
+.sala:last-child { padding-bottom: 0; }
+.sala h3, .acciones h3 { font-size: 12px; font-weight: 700; gap: 7px; }
+.sala h3 svg { color: #648297; }
+.camas { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.sala button, .chip { background: var(--fondo); color: var(--tinta); gap: 6px; font-weight: 700; font-size: 11px; }
+.sala button { border: 1px solid var(--borde); border-radius: 6px; padding: 5px 8px; min-height: 28px; }
+.sala button:hover { border-color: var(--tinta); }
+.chip { display: inline-flex; border-radius: 20px; padding: 5px 10px; white-space: nowrap; }
+.chip.actual { margin: 18px 0; }
+.icono { background: #f2f5f7; border: none; padding: 6px; border-radius: 6px; }
+.acciones { border-top: 1px solid var(--outline); padding-top: 18px; }
+.acciones h3 { margin-bottom: 10px; }
+.primario, .secundario { border: 0; width: 100%; justify-content: center; gap: 10px; padding: 11px 8px; border-radius: 7px; font-size: 12px; font-weight: 650; }
+.primario { background: var(--primary); color: #fff; }
+.primario:hover { background: #1c4059; }
+.secundario { background: #edf2f5; margin-top: 7px; }
+.enlace { border: 0; background: transparent; color: #41647c; padding: 14px 0 0; gap: 5px; font-size: 11px; font-weight: 650; }
+.destino { font-size: 11px; display: block; color: #536677; margin-bottom: 10px; }
+.destino select { width: 100%; padding: 8px; border: 1px solid var(--outline); border-radius: 6px; margin-top: 5px; background: #fff; }
+.lista-camas { height: clamp(380px, 51vh, 610px); overflow-y: auto; padding: 2px; }
+.lista-camas button { display: grid; width: 100%; grid-template-columns: 1fr 1fr 1.2fr; align-items: center; text-align: left; gap: 5px; padding: 9px; border: 0; border-bottom: 1px solid #e2eaee; background: white; font-size: 12px; }
+.lista-camas button:hover, .lista-camas button[aria-pressed="true"] { background: #f0f6fa; }
+.lista-camas .chip { justify-self: start; }
+.resumen { grid-template-columns: 1.4fr 1fr; }
+.unidad-resumen { display: block; width: 100%; text-align: left; border: 1px solid var(--outline); border-radius: 9px; background: #fff; margin-top: 14px; padding: 14px; }
+.unidad-resumen:hover { background: #f7fafc; }
+.unidad-linea { font-size: 12px; color: #53697a; }
+.unidad-linea:first-child { color: var(--primary); font-size: 16px; }
+.distribucion { display: flex; height: 9px; border-radius: 4px; overflow: hidden; gap: 2px; background: #fff; margin: 12px 0; }
+.movimientos { padding: 0; list-style: none; max-height: 410px; overflow: auto; }
+.movimientos li, .vacio { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; line-height: 1.65; color: #506575; margin-top: 13px; }
+.movimientos svg, .vacio svg { flex-shrink: 0; margin-top: 3px; }
+footer { padding: 17px 2px 26px; font-size: 11px; color: #576b7b; }
+footer span, footer button { gap: 6px; }
+.senal { background: #6c8e9a; width: 6px; height: 6px; }
+footer button { border: none; background: none; font-size: 11px; font-weight: 650; color: #455f72; padding: 6px 0; }
+@media (max-width: 840px) {
+  .columnas, .resumen { grid-template-columns: 1fr; }
+  .directorio { display: grid; grid-template-columns: 1fr 1fr; gap: 0 15px; }
+  .indicador { padding: 11px; gap: 8px; }
+  .indicador-icono { width: 32px; height: 32px; }
+}
+@media (max-width: 620px) {
+  .ancho { width: calc(100% - 26px); }
+  .barra { flex-wrap: wrap; gap: 0; padding-top: 7px; }
+  nav { width: 100%; order: 3; }
+  nav button { padding: 9px 12px; }
+  .marca { font-size: 21px; }
+  .titulo { flex-wrap: wrap; gap: 11px; margin: 20px 0 13px; }
+  .indicadores { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 11px; }
+  .indicador strong { font-size: 23px; }
+  .mapa { padding: 10px; }
+  .tarjeta h2 { font-size: 18px; }
+  .mapa-titulo { margin-bottom: 9px; }
+  .etiqueta { font-size: 9px; }
+  .segmento button { padding: 6px; }
+  .leyenda { gap: 6px 10px; }
+  .lista-camas button { grid-template-columns: .8fr .8fr 1.2fr; font-size: 10px; padding: 7px 2px; }
+  .lista-camas .chip { font-size: 9px; }
+  footer { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
